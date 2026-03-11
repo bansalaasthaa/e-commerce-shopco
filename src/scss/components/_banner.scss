@@ -1,0 +1,62 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.banner {
+  background-color: $color-black;
+  color: $color-white;
+  padding: 0.8rem 1rem;
+  text-align: center;
+
+  &__inner {
+    @include frame-container;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  &__text {
+    font-size: $fs-xs;
+    margin: 0;
+
+    @include respond-to("sm") {
+      font-size: $fs-sm;
+    }
+  }
+
+  &__link {
+    color: $color-white;
+    text-decoration: underline;
+    font-weight: $fw-semibold;
+    transition: opacity $transition-fast;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-white;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity $transition-fast;
+
+    &:hover {
+      opacity: 0.6;
+    }
+
+    &-icon {
+      display: block;
+    }
+  }
+}

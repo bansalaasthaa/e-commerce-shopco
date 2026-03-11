@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description"
+        content="Your shopping cart at Shop.co. Review items, update quantities and proceed to checkout." />
+    <title>Your Cart – Shop.co</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+</head>
+
+<body>
+    {{> loader}}
+    {{> banner}}
+    {{> navbar}}
+
+    <main class="cart" id="main">
+        <div class="cart__inner">
+            <nav class="shop__breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="separator">/</span>
+                <span class="current">Cart</span>
+            </nav>
+
+            <div id="cart-main">
+            </div>
+        </div>
+    </main>
+
+    {{> footer}}
+
+    <div class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav__overlay" id="mobile-nav-overlay"></div>
+        <div class="mobile-nav__drawer">
+            <div class="mobile-nav__header">
+                <span class="navbar__logo">SHOP.CO</span>
+                <button class="mobile-nav__close" id="mobile-nav-close">&#215;</button>
+            </div>
+            <nav class="mobile-nav__links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="cart.html">Cart</a>
+            </nav>
+        </div>
+    </div>
+</body>
+
+</html>

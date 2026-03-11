@@ -1,0 +1,104 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.btn {
+  @include btn-base;
+  &--sm {
+    font-size: $fs-sm;
+    padding: 0.5rem 1rem;
+    border-radius: $radius-full;
+  }
+
+  &--md {
+    font-size: $fs-base;
+    padding: 0.9rem 2rem;
+    border-radius: $radius-full;
+  }
+
+  &--lg {
+    font-size: $fs-base;
+    padding: 1rem 3.5rem;
+    border-radius: $radius-full;
+
+    @include respond-to("md") {
+      font-size: $fs-lg;
+    }
+  }
+
+  &--black {
+    background-color: $color-black;
+    color: $color-white;
+
+    &:hover {
+      background-color: rgba($color-black, 0.85);
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    color: $color-black;
+    border: 1px solid $color-border;
+
+    &:hover {
+      border-color: $color-black;
+    }
+  }
+
+  &--ghost {
+    background-color: transparent;
+    color: $color-black;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  &--full {
+    width: 100%;
+  }
+
+  &--icon {
+    padding: 0.5rem;
+    border-radius: $radius-full;
+    font-size: 1.3rem;
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+}
+
+.cart-counter {
+  display: flex;
+  align-items: center;
+  background: $color-bg-gray;
+  border-radius: $radius-full;
+  overflow: hidden;
+
+  &__btn {
+    @include flex-center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.3rem;
+    font-weight: $fw-bold;
+    color: $color-black;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background $transition-fast;
+
+    &:hover {
+      background: rgba($color-black, 0.08);
+    }
+  }
+
+  &__value {
+    min-width: 2.5rem;
+    text-align: center;
+    font-weight: $fw-medium;
+    font-size: $fs-base;
+  }
+}

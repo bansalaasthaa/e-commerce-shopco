@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Shop.co – Find clothes that match your style. Browse our diverse range of meticulously crafted garments." />
+  <title>{{title}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+
+<body>
+  {{> loader}}
+  {{> banner}}
+  {{> navbar}}
+
+  {{{body}}}
+
+  {{> footer}}
+
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav__overlay" id="mobile-nav-overlay"></div>
+    <div class="mobile-nav__drawer">
+      <div class="mobile-nav__header">
+        <span class="navbar__logo">SHOP.CO</span>
+        <button class="mobile-nav__close" id="mobile-nav-close">&#215;</button>
+      </div>
+
+      <nav class="mobile-nav__links">
+        
+        <a class="mobile-nav__link" href="index.html">Home</a>
+        <a class="mobile-nav__link" href="shop.html">Shop</a>
+        <a class="mobile-nav__link" href="shop.html#on-sale">On Sale</a>
+        <a class="mobile-nav__link" href="shop.html#new-arrivals">New Arrivals</a>
+        <a class="mobile-nav__link" href="shop.html#brands">Brands</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+
+    <span class="toast__message" id="toast-message"></span>
+  </div>
+</body>
+
+</html>

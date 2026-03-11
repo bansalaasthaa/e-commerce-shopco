@@ -1,0 +1,134 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: $color-black;
+  transition: transform $transition-base;
+
+  &:hover {
+    transform: translateY(-2px);
+
+    .product-card__image-wrap {
+      transform: scale(1.02);
+    }
+  }
+
+  &__image-wrap {
+    background-color: $color-bg-product;
+    border-radius: $radius-xl;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+    transition: transform $transition-base;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  &__title {
+    font-family: $font-primary;
+    font-weight: $fw-bold;
+    font-size: $fs-base;
+    color: $color-black;
+    margin-bottom: 0.3rem;
+
+    @include respond-to("xl") {
+      font-size: $fs-xl;
+    }
+  }
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+  }
+
+  &__stars {
+    @include star-rating;
+    font-size: 1.1rem;
+  }
+
+  &__rating-value {
+    font-size: $fs-xs;
+    font-weight: $fw-medium;
+    color: $color-black;
+
+    @include respond-to("xl") {
+      font-size: $fs-sm;
+    }
+
+    &__rating-max {
+      color: $color-text-muted;
+    }
+  }
+
+  &__pricing {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+
+    @include respond-to("xl") {
+      gap: 0.6rem;
+    }
+  }
+
+  &__price {
+    font-size: $fs-xl;
+    font-weight: $fw-bold;
+    color: $color-black;
+
+    @include respond-to("xl") {
+      font-size: $fs-2xl;
+    }
+  }
+
+  &__original-price {
+    font-size: $fs-xl;
+    font-weight: $fw-bold;
+    color: rgba($color-black, 0.4);
+    text-decoration: line-through;
+
+    @include respond-to("xl") {
+      font-size: $fs-2xl;
+    }
+  }
+
+  &__discount-badge {
+    @include badge(rgba($color-accent-red, 0.1), $color-accent-red);
+    font-size: 0.6rem;
+
+    @include respond-to("xl") {
+      font-size: $fs-xs;
+    }
+  }
+}
+
+.skeleton {
+  pointer-events: none;
+
+  &__block {
+    background: $color-skeleton !important;
+  }
+
+  &__line {
+    height: 1rem;
+    background: $color-skeleton;
+    border-radius: $radius-sm;
+    margin-bottom: 0.5rem;
+
+    &--short {
+      height: 0.8rem;
+      width: 60%;
+      margin-bottom: 0;
+    }
+  }
+}

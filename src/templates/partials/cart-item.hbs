@@ -1,0 +1,35 @@
+<div class="cart__item" id="cart-item-{{id}}-{{#if color}}{{color}}{{else}}default{{/if}}-{{#if size}}{{size}}{{else}}default{{/if}}">
+  <a href="product.html?id={{id}}" class="cart__item-image">
+    <img class="cart__item-img" src="{{thumbnail}}" alt="{{title}}" loading="lazy" />
+  </a>
+  <div class="cart__item-details">
+    <div class="cart__item-header">
+      <a href="product.html?id={{id}}" class="cart__item-name">{{title}}</a>
+      <button class="cart__item-delete" data-id="{{id}}" data-color="{{color}}" data-size="{{size}}">
+        <svg class="cart__item-delete-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1H2.5zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5zM8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5zm3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0z"/>
+        </svg>
+      </button>
+    </div>
+    {{#if size}}
+      <div class="cart__item-attribute"><span class="cart__item-attribute-label">Size:</span><span class="cart__item-attribute-value">{{size}}</span></div>
+    {{/if}}
+    {{#if color}}
+      <div class="cart__item-attribute"><span class="cart__item-attribute-label">Color:</span><span class="cart__item-attribute-value">{{color}}</span></div>
+    {{/if}}
+    <div class="cart__item-footer">
+      <div class="cart__item-pricing">
+        <span class="cart__item-price">${{discountedPrice price discountPercentage}}</span>
+        {{#if (gt discountPercentage 0)}}
+          <span class="cart__item-original-price">${{price}}</span>
+          <span class="cart__item-badge">-{{round discountPercentage}}%</span>
+        {{/if}}
+      </div>
+      <div class="cart-counter">
+        <button class="cart-counter__btn" data-action="decrease" data-id="{{id}}" data-color="{{color}}" data-size="{{size}}">-</button>
+        <span class="cart-counter__value">{{quantity}}</span>
+        <button class="cart-counter__btn" data-action="increase" data-id="{{id}}" data-color="{{color}}" data-size="{{size}}">+</button>
+      </div>
+    </div>
+  </div>
+</div>

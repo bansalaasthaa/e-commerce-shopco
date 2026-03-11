@@ -1,0 +1,19 @@
+<a href="product.html?id={{id}}" class="product-card" id="product-{{id}}">
+  <div class="product-card__image-wrap">
+    <img src="{{thumbnail}}" alt="{{title}}" class="product-card__image" loading="lazy" />
+  </div>
+  <strong class="product-card__title">{{title}}</strong>
+  <div class="product-card__rating">
+    <span class="product-card__stars">{{renderStars rating}}</span>
+    <span class="product-card__rating-value">
+      {{toFixed rating}}<span class="product-card__rating-max">/5</span>
+    </span>
+  </div>
+  <div class="product-card__pricing">
+    <span class="product-card__price">${{discountedPrice price discountPercentage}}</span>
+    {{#if (gt discountPercentage 0)}}
+      <span class="product-card__original-price">${{price}}</span>
+      <span class="product-card__discount-badge">-{{round discountPercentage}}%</span>
+    {{/if}}
+  </div>
+</a>

@@ -1,0 +1,23 @@
+<div class="loader" id="page-loader">
+    <div class="loader__content">
+        <span class="loader__logo">SHOP.CO</span>
+        <div class="loader__progress">
+            <div class="loader__progress-bar"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        var loader = document.getElementById('page-loader');
+        if (!loader) return;
+        
+        var nav = performance.getEntriesByType('navigation')[0];
+        var isReload = nav && nav.type === 'reload';
+        var isInternal = document.referrer && document.referrer.includes(window.location.host);
+
+        if (isInternal && !isReload) {
+            loader.style.display = 'none';
+        }
+    })();
+</script>

@@ -1,0 +1,103 @@
+@use "variables" as *;
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == "xs" {
+    @media (min-width: $bp-xs) {
+      @content;
+    }
+  } @else if $breakpoint == "sm" {
+    @media (min-width: $bp-sm) {
+      @content;
+    }
+  } @else if $breakpoint == "md" {
+    @media (min-width: $bp-md) {
+      @content;
+    }
+  } @else if $breakpoint == "lg" {
+    @media (min-width: $bp-lg) {
+      @content;
+    }
+  } @else if $breakpoint == "xl" {
+    @media (min-width: $bp-xl) {
+      @content;
+    }
+  } @else if $breakpoint == "xxl" {
+    @media (min-width: $bp-xxl) {
+      @content;
+    }
+  }
+}
+
+@mixin frame-container {
+  width: 100%;
+  max-width: $max-frame;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $px-frame;
+  padding-right: $px-frame;
+
+  @include respond-to("md") {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @include respond-to("xxl") {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  font-family: $font-primary;
+  font-weight: $fw-medium;
+  transition: all $transition-base;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid $color-black;
+    outline-offset: 2px;
+  }
+}
+
+@mixin font-display($size: $fs-3xl, $weight: $fw-bold) {
+  font-family: $font-display;
+  font-size: $size;
+  font-weight: $weight;
+  line-height: 1.1;
+}
+
+@mixin star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: $color-star;
+  font-size: $fs-sm;
+}
+
+@mixin badge($bg, $color) {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: $radius-full;
+  background-color: $bg;
+  color: $color;
+  font-size: $fs-xs;
+  font-weight: $fw-medium;
+}

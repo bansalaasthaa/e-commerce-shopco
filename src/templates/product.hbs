@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="View product details at Shop.co. Select your size, color and add to cart." />
+    <title>Product Details – Shop.co</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+</head>
+
+<body>
+    {{> loader}}
+    {{> banner}}
+    {{> navbar}}
+
+    <main class="product" id="main">
+        <div class="product__inner">
+            <nav class="shop__breadcrumb" id="product-breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="separator">/</span>
+                <a href="shop.html">Shop</a>
+                <span class="separator">/</span>
+                <span class="current" id="breadcrumb-title">Product</span>
+            </nav>
+
+            <hr class="section-divider product__breadcrumb-hr" />
+
+            <div class="product__layout" id="product-layout">
+                <div class="d-flex justify-content-center align-items-center w-100 py-5" id="product-loading">
+                    <span>Loading product...</span>
+                </div>
+            </div>
+
+            <div class="product__tabs" id="product-tabs">
+                <div class="product__tab-nav">
+                    <button class="product__tab-btn is-active" data-tab="reviews" id="tab-reviews">
+                        Product Reviews
+                    </button>
+                </div>
+
+                <div class="product__tab-content is-active" id="panel-reviews">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h3 class="product__reviews-heading">All Reviews <span
+                                class="text-muted fw-normal product__reviews-count" id="reviews-total">(122)</span>
+                        </h3>
+                    </div>
+                    <div class="product__reviews-grid" id="reviews-grid">
+                    </div>
+                    <div class="text-center mt-3">
+                        <button class="product__add-review-btn" id="load-more-reviews">Load More Reviews</button>
+                    </div>
+                </div>
+            </div>
+
+            <section>
+                <h2 class="home-products__title product__also-like-title">YOU MIGHT ALSO LIKE</h2>
+                <div class="home-products__grid" id="related-products">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    {{> footer}}
+
+    <div class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav__overlay" id="mobile-nav-overlay"></div>
+        <div class="mobile-nav__drawer">
+            <div class="mobile-nav__header">
+                <span class="navbar__logo">SHOP.CO</span>
+                <button class="mobile-nav__close" id="mobile-nav-close">&#215;</button>
+            </div>
+            <nav class="mobile-nav__links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="shop.html#on-sale">On Sale</a>
+                <a href="shop.html#new-arrivals">New Arrivals</a>
+                <a href="shop.html#brands">Brands</a>
+            </nav>
+        </div>
+    </div>
+</body>
+
+</html>

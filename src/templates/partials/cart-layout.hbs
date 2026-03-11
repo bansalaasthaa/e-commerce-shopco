@@ -1,0 +1,28 @@
+<h1 class="cart__title">YOUR CART</h1>
+<div class="cart__layout">
+  <div class="cart__items">
+    {{{itemsHtml}}}
+  </div>
+
+  <div class="cart__summary">
+    <h2 class="cart__summary-title">Order Summary</h2>
+    <div id="cart-summary"></div>
+
+    <div class="cart__promo">
+      <div class="cart__promo-input-wrap">
+        <svg class="cart__promo-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1H2zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+        </svg>
+        <input class="cart__promo-input" type="text" id="promo-input" placeholder="Add promo code" />
+      </div>
+      <button class="cart__promo-btn" id="apply-promo-btn" type="button">Apply</button>
+    </div>
+
+    <button class="cart__checkout-btn" id="checkout-btn" type="button">
+      Go to Checkout
+      <svg class="cart__checkout-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+      </svg>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<div class="cart__summary-rows">
+  <div class="cart__summary-row">
+    <span class="cart__summary-label">Subtotal</span>
+    <span class="cart__summary-value">${{toFixed subtotal 2}}</span>
+  </div>
+  <div class="cart__summary-row">
+    <span class="cart__summary-label">Product Discount (-{{productDiscountPct}}%)</span>
+    <span class="cart__summary-value cart__summary-value--discount">-${{toFixed productDiscount 2}}</span>
+  </div>
+  {{#if (gt promoDiscount 0)}}
+  <div class="cart__summary-row">
+    <span class="cart__summary-label">Promo ({{promoCode}} -{{promoPct}}%) <button class="cart__promo-remove" id="remove-promo-btn">✕</button></span>
+    <span class="cart__summary-value cart__summary-value--discount">-${{toFixed promoDiscount 2}}</span>
+  </div>
+  {{/if}}
+  <div class="cart__summary-row">
+    <span class="cart__summary-label">Delivery Fee</span>
+    <span class="cart__summary-value">Free</span>
+  </div>
+</div>
+<div class="cart__summary-divider"></div>
+<div class="cart__summary-total">
+  <span class="cart__total-label">Total</span>
+  <span class="cart__total-value">${{toFixed total 2}}</span>
+</div>

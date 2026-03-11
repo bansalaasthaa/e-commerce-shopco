@@ -1,0 +1,31 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: $color-black;
+  color: $color-white;
+  padding: 0.9rem 1.5rem;
+  border-radius: $radius-full;
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  z-index: $z-toast;
+  opacity: 0;
+  transition: all $transition-base;
+  max-width: 320px;
+  text-align: center;
+  pointer-events: none;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+
+  &__message {
+    display: block;
+  }
+}

@@ -1,0 +1,68 @@
+<div class="product__photos">
+  <div class="product__main-image-wrap" id="main-image-wrap">
+    <img class="product__main-img" src="{{images.[0]}}" alt="{{title}}" id="main-product-image" />
+  </div>
+  <div class="product__thumbs">
+    {{#each images}}
+      <button
+        class="product__thumb {{#if (eq @index 0)}}is-active{{/if}}"
+        data-image="{{this}}"
+       
+       
+      >
+        <img class="product__thumb-img" src="{{this}}" alt="{{../title}} image {{add @index 1}}" loading="lazy" />
+      </button>
+    {{/each}}
+  </div>
+</div>
+
+<div class="product__info">
+  <h1 class="product__title">{{title}}</h1>
+
+  <div class="product__rating-row">
+    <span class="product__stars">{{renderStars rating}}</span>
+    <span class="product__rating-value">
+      {{toFixed rating}}<span class="product__rating-max">/5</span>
+    </span>
+  </div>
+
+  <div class="product__pricing">
+    <span class="product__price">${{discountedPrice price discountPercentage}}</span>
+    {{#if (gt discountPercentage 0)}}
+      <span class="product__original-price">${{price}}</span>
+      <span class="product__discount-badge">-{{round discountPercentage}}%</span>
+    {{/if}}
+  </div>
+
+  <p class="product__desc">{{description}}</p>
+
+  <div class="product__divider"></div>
+
+  <div class="product__sizes">
+    <h4 class="product__section-title">Choose Size</h4>
+    <div class="product__size-chips" id="size-chips">
+      {{#each sizes}}
+        <button
+          class="product__size-chip {{#if (eq @index 0)}}is-selected{{/if}}"
+          data-size="{{this}}"
+         
+         
+         
+        >{{this}}</button>
+      {{/each}}
+    </div>
+  </div>
+
+  <div class="product__divider product__divider--hidden" id="product-divider-mobile"></div>
+
+  <div class="product__add-to-cart product__add-to-cart--desktop" id="add-to-cart-section">
+    <div class="cart-counter">
+      <button class="cart-counter__btn" id="qty-decrease">-</button>
+      <span class="cart-counter__value" id="qty-display">{{quantity}}</span>
+      <button class="cart-counter__btn" id="qty-increase">+</button>
+    </div>
+    <button class="btn btn--black btn--lg" id="add-to-cart-btn" type="button">
+      Add to Cart
+    </button>
+  </div>
+</div>

@@ -1,0 +1,336 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.footer {
+  margin-top: 2.5rem;
+
+  &__newsletter-wrapper {
+    position: relative;
+    padding: 0;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background-color: $color-bg-gray;
+      z-index: -1;
+    }
+  }
+
+  &__newsletter {
+    @include frame-container;
+    background-color: $color-black;
+    border-radius: $radius-2xl;
+    padding: 2.3rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+
+    @include respond-to("md") {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.5rem 4rem;
+    }
+  }
+
+  &__newsletter-title {
+    @include font-display(2rem);
+    color: $color-white;
+    text-transform: uppercase;
+    max-width: 580px;
+
+    @include respond-to("md") {
+      font-size: 2.5rem;
+    }
+  }
+
+  &__newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex-shrink: 0;
+    width: 100%;
+
+    @include respond-to("md") {
+      width: auto;
+      min-width: 320px;
+    }
+  }
+
+  &__newsletter-input-wrap {
+    display: flex;
+    align-items: center;
+    background: $color-white;
+    border-radius: $radius-full;
+    padding: 0.8rem 1.3rem;
+    gap: 0.8rem;
+  }
+
+  &__newsletter-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: $color-black;
+    font-size: $fs-sm;
+    font-family: $font-primary;
+
+    &::placeholder {
+      color: rgba($color-black, 0.4);
+    }
+  }
+
+  &__newsletter-icon {
+    flex-shrink: 0;
+    color: rgba($color-black, 0.4);
+  }
+
+  &__newsletter-btn {
+    @include btn-base;
+    background: $color-white;
+    color: $color-black;
+    border-radius: $radius-full;
+    padding: 1rem 2rem;
+    font-weight: $fw-medium;
+    font-size: $fs-sm;
+    width: 100%;
+    text-align: center;
+
+    &:hover {
+      background: rgba($color-white, 0.9);
+    }
+  }
+
+  .newsletter-input--error {
+    border: 1.5px solid $color-error !important;
+    box-shadow: 0 0 0 3px rgba($color-error, 0.2);
+  }
+
+  .newsletter-input--shake {
+    animation: newsletter-shake 0.4s ease;
+  }
+
+  .newsletter-error-msg {
+    display: none;
+    color: $color-error-light;
+    font-size: $fs-xs;
+    margin-top: 0.4rem;
+    padding-left: 0.3rem;
+    animation: fadeInUp 0.2s ease;
+  }
+
+  @keyframes newsletter-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    20% {
+      transform: translateX(-8px);
+    }
+
+    40% {
+      transform: translateX(8px);
+    }
+
+    60% {
+      transform: translateX(-5px);
+    }
+
+    80% {
+      transform: translateX(5px);
+    }
+  }
+
+  .newsletter-success {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeInUp 0.4s ease;
+
+    &__icon {
+      flex-shrink: 0;
+    }
+
+    &__title {
+      color: $color-white;
+      font-weight: $fw-bold;
+      font-size: $fs-base;
+      margin-bottom: 0.2rem;
+    }
+
+    &__sub {
+      color: rgba($color-white, 0.65);
+      font-size: $fs-sm;
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  &__bottom {
+    background-color: $color-bg-gray;
+    padding: 2rem 1rem 1rem;
+  }
+
+  &__bottom-inner {
+    @include frame-container;
+  }
+
+  &__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+
+    @include respond-to("md") {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    @include respond-to("lg") {
+      grid-template-columns: 3fr 2fr 2fr 2fr 2fr;
+    }
+  }
+
+  &__brand {
+    grid-column: 1 / -1;
+
+    @include respond-to("lg") {
+      grid-column: auto;
+    }
+  }
+
+  &__logo {
+    @include font-display(1.8rem);
+    color: $color-black;
+    display: block;
+    margin-bottom: 1.5rem;
+
+    @include respond-to("lg") {
+      font-size: 2rem;
+    }
+  }
+
+  &__brand-desc {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+    max-width: 248px;
+    line-height: 1.65;
+    margin-bottom: 2.3rem;
+  }
+
+  &__socials {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  &__social-link {
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-full;
+    border: 1px solid rgba($color-black, 0.2);
+    background: $color-white;
+    @include flex-center;
+    font-size: 0.8rem;
+    color: $color-black;
+    transition: all $transition-fast;
+
+    &:hover {
+      background: $color-black;
+      color: $color-white;
+      border-color: $color-black;
+    }
+  }
+
+  &__links-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__links-title {
+    font-family: $font-primary;
+    font-size: $fs-sm;
+    font-weight: $fw-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-black;
+  }
+
+  &__links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  &__link {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-black;
+    }
+  }
+
+  &__divider {
+    height: 1px;
+    background-color: $color-border;
+    margin-bottom: 1.5rem;
+  }
+
+  &__legal {
+    @include flex-between;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+
+    @include respond-to("sm") {
+      flex-direction: row;
+      text-align: left;
+    }
+  }
+
+  &__copyright {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+  }
+
+  &__payments {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  &__payment-badge {
+    width: 46px;
+    height: 30px;
+    border-radius: 5px;
+    border: 1px solid $color-border-light;
+    background: $color-white;
+    @include flex-center;
+    overflow: hidden;
+    padding: 0.3rem;
+  }
+
+  &__payment-img {
+    max-height: 15px;
+    width: auto;
+  }
+}

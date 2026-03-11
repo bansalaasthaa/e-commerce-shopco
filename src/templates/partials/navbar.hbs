@@ -1,0 +1,48 @@
+<nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+        <button class="navbar__hamburger" id="hamburger-btn">
+            <img class="navbar__hamburger-icon" src="assets/icons/menu.svg" alt="" width="22" height="22" />
+        </button>
+
+        <a href="index.html" class="navbar__logo">SHOP.CO</a>
+
+        <div class="navbar__nav">
+            <div class="navbar__nav-item">
+                <a href="shop.html" class="navbar__nav-link">
+                    Shop
+                    <img src="assets/icons/keyboardArrowDown.svg" alt="" width="12" height="12" class="navbar__chevron" />
+                </a>
+            </div>
+            <a href="shop.html#on-sale" class="navbar__nav-link">On Sale</a>
+            <a href="shop.html#new-arrivals" class="navbar__nav-link">New Arrivals</a>
+            <a href="shop.html#brands" class="navbar__nav-link">Brands</a>
+        </div>
+
+        <div class="navbar__search">
+            <div class="navbar__search-wrap" id="search-wrap">
+                <div class="navbar__search-box">
+                    <img class="navbar__search-icon" src="assets/icons/search.svg" alt="" width="20" height="20" />
+                    <input class="navbar__search-input" type="search" id="navbar-search" placeholder="Search for products..."
+                        autocomplete="off" />
+                </div>
+                <div class="search-dropdown" id="search-dropdown" hidden>
+                </div>
+            </div>
+        </div>
+
+        <div class="navbar__actions">
+            <button class="navbar__action-btn navbar__mobile-search-btn" id="mobile-search-toggle">
+                <img class="navbar__action-icon" src="assets/icons/search.svg" alt="" width="22" height="22" />
+            </button>
+
+            <a href="cart.html" class="navbar__action-btn" id="cart-btn">
+                <img class="navbar__action-icon" src="assets/icons/cart.svg" alt="" width="22" height="22" />
+                <span class="navbar__cart-count" id="cart-count">0</span>
+            </a>
+
+            <a href="#" class="navbar__action-btn">
+                <img class="navbar__action-icon" src="assets/icons/profile.svg" alt="" width="22" height="22" />
+            </a>
+        </div>
+    </div>
+</nav>

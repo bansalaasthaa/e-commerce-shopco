@@ -1,0 +1,72 @@
+@use "../variables" as *;
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: $z-loader;
+  background-color: $color-black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity $transition-slow,
+    visibility $transition-slow;
+
+  &.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  &__logo {
+    font-family: $font-display;
+    font-size: 2.5rem;
+    color: $color-white;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  &__progress {
+    width: 140px;
+    height: 2px;
+    background-color: rgba($color-white, 0.2);
+    border-radius: $radius-full;
+    overflow: hidden;
+    position: relative;
+  }
+
+  &__progress-bar {
+    position: absolute;
+    top: 0;
+    left: -40%;
+    height: 100%;
+    width: 40%;
+    background-color: $color-white;
+    border-radius: $radius-full;
+    animation: loadingProgress 1.5s infinite ease-in-out;
+  }
+}
+
+@keyframes loadingProgress {
+  0% {
+    left: -40%;
+    width: 40%;
+  }
+
+  50% {
+    left: 30%;
+    width: 60%;
+  }
+
+  100% {
+    left: 100%;
+    width: 40%;
+  }
+}

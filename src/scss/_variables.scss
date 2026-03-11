@@ -1,0 +1,60 @@
+$color-black: #000000;
+$color-white: #ffffff;
+$color-bg-light: #f2f0f1;
+$color-bg-gray: #f0f0f0;
+$color-bg-product: #f0eeed;
+$color-accent-red: #ff3333;
+$color-text-muted: rgba(0, 0, 0, 0.6);
+$color-border: rgba(0, 0, 0, 0.1);
+
+$color-star: #ffc633;
+$color-success: #01ab31;
+$color-error: #ff4d4d;
+$color-error-light: #ff6b6b;
+$color-skeleton: #e0e0e0;
+$color-border-light: #d6dce5;
+
+$font-primary: "Satoshi", "Inter", sans-serif;
+$font-display: "Integral CF", "Arial Black", sans-serif;
+
+$fs-xs: 0.8rem;
+$fs-sm: 0.9rem;
+$fs-base: 1rem;
+$fs-lg: 1.1rem;
+$fs-xl: 1.3rem;
+$fs-2xl: 1.5rem;
+$fs-3xl: 2rem;
+$fs-5xl: 3rem;
+
+$fw-regular: 400;
+$fw-medium: 500;
+$fw-semibold: 600;
+$fw-bold: 700;
+
+$max-frame: 1240px;
+$px-frame: 1rem;
+
+$radius-sm: 0.3rem;
+$radius-md: 0.5rem;
+$radius-lg: 0.8rem;
+$radius-xl: 1.3rem;
+$radius-2xl: 2.5rem;
+$radius-full: 9999px;
+
+$transition-fast: 0.15s ease;
+$transition-base: 0.25s ease;
+$transition-slow: 0.4s ease;
+
+$bp-xs: 375px;
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+$bp-xxl: 1400px;
+
+$z-navbar: 100;
+$z-modal: 200;
+$z-toast: 300;
+$z-loader: 9999;
+
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
